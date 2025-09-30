@@ -1,0 +1,80 @@
+[gd_scene load_steps=9 format=3 uid="uid://clpm7qt3mwmv3"]
+
+[ext_resource type="Texture2D" uid="uid://befh4edxpsgm8" path="res://Assets/Sprites/background_caesar2.png" id="1_4hbfj"]
+[ext_resource type="Script" uid="uid://de4ajjd02d6p3" path="res://Scripts/Components/scene_manager.gd" id="1_sumex"]
+[ext_resource type="Script" uid="uid://mj4hnuatfv2w" path="res://Scripts/Components/emit_node.gd" id="3_avn03"]
+[ext_resource type="Texture2D" uid="uid://cjdqo2dvxbi8t" path="res://Assets/Sprites/pngwing.com.png" id="4_avn03"]
+[ext_resource type="Texture2D" uid="uid://c0tdxeklbsrq8" path="res://Assets/Sprites/close_button.png" id="5_tay8f"]
+[ext_resource type="Script" uid="uid://ben1n4vvsiujh" path="res://Scripts/Components/close_node.gd" id="5_xltd2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxmks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xltd2"]
+
+[node name="CryptographyRoom" type="Node2D"]
+
+[node name="SceneManager" type="Node2D" parent="." node_paths=PackedStringArray("close_button", "background")]
+script = ExtResource("1_sumex")
+close_button = NodePath("../CloseButton")
+background = NodePath("../BackgroundBlack")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(577, 326)
+scale = Vector2(0.303472, 0.303472)
+texture = ExtResource("1_4hbfj")
+
+[node name="BackgroundBlack" type="Node2D" parent="."]
+visible = false
+
+[node name="CanvasModulate" type="CanvasModulate" parent="BackgroundBlack"]
+color = Color(0.629675, 0.629675, 0.629675, 1)
+
+[node name="Table" type="Node2D" parent="."]
+position = Vector2(511, 406)
+scale = Vector2(14.2414, 13.3235)
+
+[node name="Area2D_table" type="Area2D" parent="Table" node_paths=PackedStringArray("scene_manager")]
+script = ExtResource("3_avn03")
+scene_manager = NodePath("../../SceneManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Area2D_table"]
+shape = SubResource("RectangleShape2D_xxmks")
+
+[node name="Paper" type="Node2D" parent="."]
+position = Vector2(511, 406)
+scale = Vector2(14.2414, 13.3235)
+
+[node name="Area2D_paper" type="Area2D" parent="Paper" node_paths=PackedStringArray("scene_manager", "node")]
+position = Vector2(18.8184, -11.4084)
+scale = Vector2(0.404552, 0.426579)
+script = ExtResource("3_avn03")
+scene_manager = NodePath("../../SceneManager")
+node = NodePath("../../PaperImg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paper/Area2D_paper"]
+shape = SubResource("RectangleShape2D_xxmks")
+
+[node name="PaperImg" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="PaperImg"]
+position = Vector2(565, 322)
+scale = Vector2(0.159999, -0.165829)
+texture = ExtResource("4_avn03")
+
+[node name="CloseButton" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="CloseButton"]
+position = Vector2(123, 111)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("5_tay8f")
+
+[node name="Area2D" type="Area2D" parent="CloseButton" node_paths=PackedStringArray("scene_manager")]
+position = Vector2(125, 110)
+scale = Vector2(5.18843, 5.18843)
+script = ExtResource("5_xltd2")
+scene_manager = NodePath("../../SceneManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloseButton/Area2D"]
+shape = SubResource("RectangleShape2D_xltd2")
